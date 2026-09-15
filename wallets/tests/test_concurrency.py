@@ -24,6 +24,10 @@ class TestConcurrency:
                 results.append(('ok', r))
             except Exception as e:
                 results.append(('err', e))
+            finally:
+                from django.db import connection
+                connection.close()
+
 
         threads = [threading.Thread(target=do_spend) for _ in range(20)]
         for t in threads:
@@ -46,6 +50,10 @@ class TestConcurrency:
                 results.append(('ok', r))
             except Exception as e:
                 results.append(('err', e))
+            finally:
+                from django.db import connection
+                connection.close()
+
 
         threads = [threading.Thread(target=do_spend) for _ in range(50)]
         for t in threads:
