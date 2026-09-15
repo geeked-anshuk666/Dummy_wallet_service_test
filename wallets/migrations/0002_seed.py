@@ -13,8 +13,6 @@ and can be referenced in tests, documentation, and the seed.sql file.
 The unseed() function reverses everything for clean rollback if needed.
 """
 
-import uuid
-
 from django.db import migrations
 
 
@@ -53,8 +51,8 @@ def seed(apps, schema_editor):
     # ── Step 1: Create asset types ────────────────────────────
     # These define the types of virtual currency available in the system
     gold = AssetType.objects.create(id=GOLD_COINS_ID, name='Gold Coins', symbol='GLD')
-    diamonds = AssetType.objects.create(id=DIAMONDS_ID, name='Diamonds', symbol='DIA')
-    loyalty = AssetType.objects.create(id=LOYALTY_PTS_ID, name='Loyalty Points', symbol='LPT')
+    AssetType.objects.create(id=DIAMONDS_ID, name='Diamonds', symbol='DIA')
+    AssetType.objects.create(id=LOYALTY_PTS_ID, name='Loyalty Points', symbol='LPT')
 
     # ── Step 2: Create users ──────────────────────────────────
     # System users are set to is_active=False because they're internal accounts,
@@ -75,14 +73,15 @@ def seed(apps, schema_editor):
         id=TREASURY_ID, user=sys_treasury, asset_type=gold,
         balance=10_000_000, is_system=True,
     )
-    bonus_wallet = Wallet.objects.create(
+    Wallet.objects.create(
         id=BONUS_POOL_ID, user=sys_bonus, asset_type=gold,
         balance=5_000_000, is_system=True,
     )
-    revenue_wallet = Wallet.objects.create(
+    Wallet.objects.create(
         id=REVENUE_ID, user=sys_revenue, asset_type=gold,
         balance=0, is_system=True,
     )
+
 
     # ── Step 4: Create user wallets ───────────────────────────
     # Start at 0 balance — their starting balances come from seed transactions below

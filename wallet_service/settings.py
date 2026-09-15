@@ -8,10 +8,10 @@ Environment variables (via python-decouple):
   - ALLOWED_HOSTS:  Comma-separated list of hostnames (e.g., "myapp.onrender.com").
 """
 
-import os
 from pathlib import Path
 
 from decouple import config
+
 import dj_database_url
 
 BASE_DIR = Path(__file__).resolve().parent.parent

@@ -14,8 +14,8 @@ Read views (balance, transactions) have a higher rate limit.
 OpenAPI annotations via @extend_schema power the Swagger UI at /docs.
 """
 
-import json
 import logging
+
 
 from django.core.paginator import Paginator
 from django_ratelimit.core import is_ratelimited
@@ -607,17 +607,33 @@ class ListWalletsView(APIView):
 # ── System Views ──────────────────────────────────────────────
 
 class HealthView(APIView):
-    """Simple liveness probe — returns 200 if the service is running."""
+    """Liveness & readiness probe — verifies service and database connectivity."""
 
     @extend_schema(
         tags=['System'],
         summary='Health check',
-        description='Returns {"status": "healthy"} if the service is running.',
-        responses={200: inline_serializer(name='HealthResponse', fields={'status': serializers.CharField()})},
+        description='Returns status: healthy if the service and database are operational.',
+        responses={200: inline_serializer(name='HealthResponse', fields={'status': serializers.CharField(), 'database': serializers.CharField()})},
     )
     def get(self, request):
+        from django.db import connection
+        try:
+            with connection.cursor() as cursor:
+                cursor.execute("SELECT 1")
+            db_status = "connected"
+            http_status = 200
+            status_text = "healthy"
+        except Exception as e:
+            logger.error("Health check database error: %s", str(e))
+            db_status = "disconnected"
+            http_status = 503
+            status_text = "unhealthy"
+
         write_audit_log(
-            action=AuditLog.HEALTH_CHECK, status=AuditLog.SUCCESS,
-            response_status=200, request=request,
+            action=AuditLog.HEALTH_CHECK,
+            status=AuditLog.SUCCESS if http_status == 200 else AuditLog.FAILED,
+            response_status=http_status, request=request,
+            error_message=None if http_status == 200 else f"database error: {db_status}",
         )
-        return Response({'status': 'healthy'}, status=200)
+        return Response({'status': status_text, 'database': db_status}, status=http_status)
+

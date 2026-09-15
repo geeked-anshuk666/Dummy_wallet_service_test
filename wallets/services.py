@@ -61,6 +61,10 @@ def _execute_transfer(source_id: str, dest_id: str, amount: int,
             dest = Wallet.objects.get(id=dest_id)
             replay_wallet = dest if tx_type in (WalletTransaction.TOPUP, WalletTransaction.BONUS) else source
             asset_type = AssetType.objects.get(id=asset_type_id)
+            logger.info(
+                "Replayed transfer: tx_id=%s idempotency_key=%s type=%s wallet_id=%s amount=%s",
+                tx.id, idempotency_key, tx_type, replay_wallet.id, amount
+            )
             return {
                 'transaction_id': str(tx.id),
                 'replayed': True,
@@ -71,6 +75,7 @@ def _execute_transfer(source_id: str, dest_id: str, amount: int,
                 'new_balance': replay_wallet.balance,
                 'created_at': tx.created_at.isoformat(),
             }
+
 
         # ── Step 2: Lock Wallets ──────────────────────────────
         # Acquire row-level locks on BOTH wallets using SELECT FOR UPDATE.
@@ -131,6 +136,11 @@ def _execute_transfer(source_id: str, dest_id: str, amount: int,
         response_wallet = dest if tx_type != WalletTransaction.SPEND else source
         direction = 'CREDIT' if tx_type != WalletTransaction.SPEND else 'DEBIT'
 
+        logger.info(
+            "Executed transfer: tx_id=%s idempotency_key=%s type=%s wallet_id=%s amount=%s new_balance=%s",
+            tx.id, idempotency_key, tx_type, response_wallet.id, amount, response_wallet.balance
+        )
+
         return {
             'transaction_id': str(tx.id),
             'wallet_id': str(response_wallet.id),
@@ -140,6 +150,7 @@ def _execute_transfer(source_id: str, dest_id: str, amount: int,
             'new_balance': response_wallet.balance,
             'created_at': tx.created_at.isoformat(),
         }
+
 
 
 # ── Public API ────────────────────────────────────────────────
