@@ -1,5 +1,5 @@
 """
-urls.py — Root URL Configuration for the Wallet Service
+urls.py - Root URL Configuration for the Wallet Service
 
 Routes:
   /admin/              → Django admin panel
@@ -24,7 +24,7 @@ urlpatterns = [
     path('api/v1/', include('wallets.urls')),
 
     # ── Health Check ──────────────────────────────────────────
-    # Simple liveness probe — returns {"status": "healthy"}
+    # Simple liveness probe - returns {"status": "healthy"}
     path('health', HealthView.as_view()),
 
     # ── API Documentation (powered by drf-spectacular) ────────

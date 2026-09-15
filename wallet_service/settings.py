@@ -1,5 +1,5 @@
 """
-settings.py — Django Configuration for the Wallet Service
+settings.py - Django Configuration for the Wallet Service
 
 Environment variables (via python-decouple):
   - SECRET_KEY:     Django secret key. MUST be changed in production.
@@ -92,7 +92,7 @@ DATABASES = {
 
 
 # ── Cache ─────────────────────────────────────────────────────
-# In-memory cache backend — used by django-ratelimit for storing rate counters.
+# In-memory cache backend - used by django-ratelimit for storing rate counters.
 # Each Gunicorn worker gets its own counter. For stricter enforcement, swap to Redis.
 
 CACHES = {
@@ -132,12 +132,12 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
 # ── Django REST Framework ────────────────────────────────────
-# No authentication/permissions required — this is an internal service.
+# No authentication/permissions required - this is an internal service.
 # drf-spectacular auto-generates the OpenAPI schema from @extend_schema decorators.
 
 REST_FRAMEWORK = {
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
-    'DEFAULT_AUTHENTICATION_CLASSES': [],                           # No auth — open API
+    'DEFAULT_AUTHENTICATION_CLASSES': [],                           # No auth - open API
     'DEFAULT_PERMISSION_CLASSES': ['rest_framework.permissions.AllowAny'],
 }
 
@@ -150,7 +150,7 @@ SPECTACULAR_SETTINGS = {
     'TITLE': 'Wallet Service API',
     'DESCRIPTION': (
         'Closed-loop virtual currency wallet with double-entry ledger, idempotency, and rate limiting.\n\n'
-        '## Quick Start — Try It Now\n\n'
+        '## Quick Start - Try It Now\n\n'
         'Use these pre-seeded wallet IDs to test the endpoints below:\n\n'
         '| User | Wallet ID | Starting Balance |\n'
         '|------|-----------|------------------|\n'

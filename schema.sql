@@ -48,7 +48,7 @@ CREATE TABLE IF NOT EXISTS wallets_ledgerentry (
 CREATE TABLE IF NOT EXISTS wallets_auditlog (
     id              UUID         PRIMARY KEY DEFAULT gen_random_uuid(),
     action          VARCHAR(30)  NOT NULL,
-    wallet_id       UUID,                         -- nullable, no FK — intentional
+    wallet_id       UUID,                         -- nullable, no FK - intentional
     status          VARCHAR(10)  NOT NULL,
     request_body    JSONB,
     response_status INTEGER      NOT NULL,

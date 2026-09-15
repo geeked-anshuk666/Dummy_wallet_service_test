@@ -1,4 +1,4 @@
-"""Test 04: Topup — POST /topup should credit 100 GLD to Alice"""
+"""Test 04: Topup - POST /topup should credit 100 GLD to Alice"""
 import requests
 import sys
 import os

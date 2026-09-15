@@ -1,4 +1,4 @@
-"""Test 10: Balance After Replay — verify balance NOT double-credited after replay"""
+"""Test 10: Balance After Replay - verify balance NOT double-credited after replay"""
 import requests
 import sys
 import os
@@ -15,4 +15,4 @@ print(f"Status Code: {r.status_code}")
 assert r.status_code == 200
 data = r.json()
 assert data["balance"] == 570
-print("PASSED: Balance still 570 — replay did NOT double-credit")
+print("PASSED: Balance still 570 - replay did NOT double-credit")

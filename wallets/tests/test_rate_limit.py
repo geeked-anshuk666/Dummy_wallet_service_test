@@ -9,7 +9,7 @@ GOLD_COINS_ID = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'
 @pytest.mark.django_db
 class TestRateLimit:
     def test_spend_rate_limit(self, client, seeded_db):
-        """61 spend requests from the same IP — first 60 should pass, 61st should be 429."""
+        """61 spend requests from the same IP - first 60 should pass, 61st should be 429."""
         responses = []
         for i in range(61):
             r = client.post(
@@ -41,7 +41,7 @@ class TestRateLimit:
         assert log.error_message == 'rate limit exceeded'
 
     def test_topup_rate_limit(self, client, seeded_db):
-        """Topup has its own rate limit group — separate counter."""
+        """Topup has its own rate limit group - separate counter."""
         responses = []
         for i in range(61):
             r = client.post(
@@ -56,7 +56,7 @@ class TestRateLimit:
         assert responses[-1] == 429
 
     def test_balance_rate_limit(self, client, seeded_db):
-        """Balance read has 200/m limit — 201 requests should trigger 429."""
+        """Balance read has 200/m limit - 201 requests should trigger 429."""
         responses = []
         for i in range(201):
             r = client.get(

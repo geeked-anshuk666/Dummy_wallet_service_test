@@ -1,4 +1,4 @@
-"""Test 11: Bonus — POST /bonus should credit 50 GLD from bonus pool to Alice"""
+"""Test 11: Bonus - POST /bonus should credit 50 GLD from bonus pool to Alice"""
 import requests
 import sys
 import os

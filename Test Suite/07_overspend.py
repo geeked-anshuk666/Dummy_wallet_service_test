@@ -1,4 +1,4 @@
-"""Test 07: Overspend — POST /spend with amount > balance should return 422"""
+"""Test 07: Overspend - POST /spend with amount > balance should return 422"""
 import requests
 import sys
 import os

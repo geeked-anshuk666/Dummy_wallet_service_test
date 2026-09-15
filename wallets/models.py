@@ -1,11 +1,11 @@
 """
-models.py — Database Models for the Wallet Service
+models.py - Database Models for the Wallet Service
 
 Defines the five core tables:
   - AssetType:          Types of virtual currency (e.g., Gold Coins)
   - Wallet:             A user's balance container for a specific asset type
   - WalletTransaction:  An immutable record of a mutation (topup/bonus/spend)
-  - LedgerEntry:        Double-entry bookkeeping — every transaction creates a debit + credit pair
+  - LedgerEntry:        Double-entry bookkeeping - every transaction creates a debit + credit pair
   - AuditLog:           Append-only log of every API request for compliance and debugging
 """
 
@@ -31,7 +31,7 @@ class AssetType(models.Model):
 # ── Wallet ────────────────────────────────────────────────────
 # Holds the balance of a single asset type for a single user.
 # System wallets (treasury, bonus pool, revenue) have is_system=True
-# and are allowed to go negative — normal user wallets cannot.
+# and are allowed to go negative - normal user wallets cannot.
 
 class Wallet(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
@@ -68,7 +68,7 @@ class Wallet(models.Model):
 
 # ── Wallet Transaction ───────────────────────────────────────
 # An immutable record of a single mutation (topup, bonus, or spend).
-# The idempotency_key (unique) is what prevents duplicate processing —
+# The idempotency_key (unique) is what prevents duplicate processing -
 # if the same key is sent twice, the second request returns the original result.
 
 class WalletTransaction(models.Model):
@@ -93,7 +93,7 @@ class WalletTransaction(models.Model):
 
 
 # ── Ledger Entry ──────────────────────────────────────────────
-# Double-entry bookkeeping: every transaction produces exactly 2 entries —
+# Double-entry bookkeeping: every transaction produces exactly 2 entries -
 # a DEBIT on the source wallet and a CREDIT on the destination wallet.
 # The sum of all entries across all wallets should always be zero.
 
@@ -108,7 +108,7 @@ class LedgerEntry(models.Model):
     asset_type = models.ForeignKey(AssetType, on_delete=models.PROTECT)
     direction = models.CharField(max_length=10, choices=DIRECTION_CHOICES)
 
-    # Stored as positive integer — the direction field tells you if it's a debit or credit
+    # Stored as positive integer - the direction field tells you if it's a debit or credit
     amount = models.BigIntegerField()
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -121,7 +121,7 @@ class LedgerEntry(models.Model):
             models.Index(fields=['-created_at']),
         ]
         constraints = [
-            # Amounts must always be positive — direction handles debit vs credit
+            # Amounts must always be positive - direction handles debit vs credit
             models.CheckConstraint(
                 check=models.Q(amount__gt=0),
                 name='chk_ledger_amount_positive',
@@ -135,7 +135,7 @@ class LedgerEntry(models.Model):
 # Writes happen OUTSIDE the main transaction so rolled-back operations still get logged.
 
 class AuditLog(models.Model):
-    # Action types — one for each API endpoint
+    # Action types - one for each API endpoint
     TOPUP = 'TOPUP'
     BONUS = 'BONUS'
     SPEND = 'SPEND'

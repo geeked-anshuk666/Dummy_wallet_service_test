@@ -1,4 +1,4 @@
-"""Test 12: Transaction History — GET /transactions should return paginated entries"""
+"""Test 12: Transaction History - GET /transactions should return paginated entries"""
 import requests
 import sys
 import os

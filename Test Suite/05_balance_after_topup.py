@@ -1,4 +1,4 @@
-"""Test 05: Balance After Topup — verify Alice balance updated to 600 after topup"""
+"""Test 05: Balance After Topup - verify Alice balance updated to 600 after topup"""
 import requests
 import sys
 import os

@@ -1,5 +1,5 @@
 """
-0002_seed.py — Seed Data Migration
+0002_seed.py - Seed Data Migration
 
 Creates the initial dataset needed for the wallet service to function:
   1. Three asset types (Gold Coins, Diamonds, Loyalty Points)
@@ -84,7 +84,7 @@ def seed(apps, schema_editor):
 
 
     # ── Step 4: Create user wallets ───────────────────────────
-    # Start at 0 balance — their starting balances come from seed transactions below
+    # Start at 0 balance - their starting balances come from seed transactions below
     alice_wallet = Wallet.objects.create(
         id=ALICE_WALLET_ID, user=alice, asset_type=gold,
         balance=0, is_system=False,
@@ -137,7 +137,7 @@ def seed(apps, schema_editor):
 
 
 def unseed(apps, schema_editor):
-    """Reverse the seed — deletes all seeded data in reverse dependency order."""
+    """Reverse the seed - deletes all seeded data in reverse dependency order."""
 
     LedgerEntry = apps.get_model('wallets', 'LedgerEntry')
     WalletTransaction = apps.get_model('wallets', 'WalletTransaction')

@@ -1,4 +1,4 @@
-# Wallet Service — Detailed Reference Guide
+# Wallet Service - Detailed Reference Guide
 
 A production-ready, closed-loop virtual currency wallet built with **Django**, **PostgreSQL**, and **Django REST Framework**. It supports real-time top-ups, bonuses, and spending - all backed by a **double-entry ledger**, **idempotent mutations**, and **row-level concurrency control**.
 

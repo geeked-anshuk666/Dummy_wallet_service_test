@@ -1,4 +1,4 @@
-"""Test 03: Bob Balance (seeded) — GET /balance should return 200 GLD"""
+"""Test 03: Bob Balance (seeded) - GET /balance should return 200 GLD"""
 import requests
 import sys
 import os

@@ -1,5 +1,5 @@
 """
-views.py — API Views for the Wallet Service
+views.py - API Views for the Wallet Service
 
 Each view follows the same pattern:
   1. Rate limit check  →  reject with 429 if over limit
@@ -554,7 +554,7 @@ class TransactionHistoryView(APIView):
 # Lets visitors discover available wallet IDs without needing external docs.
 
 class ListWalletsView(APIView):
-    """List all user wallets — helpful for Swagger UI visitors who need a wallet ID."""
+    """List all user wallets - helpful for Swagger UI visitors who need a wallet ID."""
 
     @extend_schema(
         tags=['Discovery'],
@@ -607,7 +607,7 @@ class ListWalletsView(APIView):
 # ── System Views ──────────────────────────────────────────────
 
 class HealthView(APIView):
-    """Liveness & readiness probe — verifies service and database connectivity."""
+    """Liveness & readiness probe - verifies service and database connectivity."""
 
     @extend_schema(
         tags=['System'],

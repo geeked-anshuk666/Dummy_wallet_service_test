@@ -9,7 +9,7 @@ INSERT INTO wallets_assettype (id, name, symbol) VALUES
     ('cccccccc-cccc-cccc-cccc-cccccccccccc', 'Loyalty Points', 'LPT')
 ON CONFLICT DO NOTHING;
 
--- Users (auth_user table — only id, username, and required fields)
+-- Users (auth_user table - only id, username, and required fields)
 INSERT INTO auth_user (username, password, is_superuser, is_staff, is_active, date_joined, first_name, last_name, email) VALUES
     ('system_treasury', '', FALSE, FALSE, FALSE, NOW(), '', '', ''),
     ('system_bonus',    '', FALSE, FALSE, FALSE, NOW(), '', '', ''),

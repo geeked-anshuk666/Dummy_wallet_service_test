@@ -1,4 +1,4 @@
-"""Test 14: Negative Amount — POST with negative amount should return 400"""
+"""Test 14: Negative Amount - POST with negative amount should return 400"""
 import requests
 import sys
 import os

@@ -1,4 +1,4 @@
-"""Test 09: Idempotency Replay — same Idempotency-Key should return 200 with replayed: true"""
+"""Test 09: Idempotency Replay - same Idempotency-Key should return 200 with replayed: true"""
 import requests
 import sys
 import os

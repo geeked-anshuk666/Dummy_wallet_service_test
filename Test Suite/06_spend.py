@@ -1,4 +1,4 @@
-"""Test 06: Spend — POST /spend should debit 30 GLD from Alice"""
+"""Test 06: Spend - POST /spend should debit 30 GLD from Alice"""
 import requests
 import sys
 import os

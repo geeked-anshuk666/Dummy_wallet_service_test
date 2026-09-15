@@ -1,6 +1,6 @@
 # Wallet Service
 
-A production-ready, closed-loop virtual currency wallet built with **Django**, **PostgreSQL**, and **Django REST Framework**. It supports real-time top-ups, bonuses, and spending — all backed by a **double-entry ledger**, **idempotent mutations**, and **row-level concurrency control**.
+A production-ready, closed-loop virtual currency wallet built with **Django**, **PostgreSQL**, and **Django REST Framework**. It supports real-time top-ups, bonuses, and spending - all backed by a **double-entry ledger**, **idempotent mutations**, and **row-level concurrency control**.
 
 > **Live API Docs:** [`https://wallet-service-0tjx.onrender.com/docs`](https://wallet-service-0tjx.onrender.com/docs)  
 > **Detailed Reference:** See [`README_DETAILED.md`](README_DETAILED.md) for full cURL examples, error code tables, and step-by-step Render deployment guides.

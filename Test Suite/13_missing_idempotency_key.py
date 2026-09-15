@@ -1,4 +1,4 @@
-"""Test 13: Missing Idempotency-Key — POST without header should return 400"""
+"""Test 13: Missing Idempotency-Key - POST without header should return 400"""
 import requests
 import sys
 import os

@@ -1,5 +1,5 @@
 """
-audit.py — Resilient Audit Log Writer
+audit.py - Resilient Audit Log Writer
 
 Provides a single function (write_audit_log) that records every API request
 into the AuditLog table. Key design principle: this function NEVER raises.
@@ -25,7 +25,7 @@ def get_client_ip(request):
     """
     forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
     if forwarded_for:
-        # X-Forwarded-For can contain multiple IPs — the first one is the real client
+        # X-Forwarded-For can contain multiple IPs - the first one is the real client
         return forwarded_for.split(',')[0].strip()
     return request.META.get('REMOTE_ADDR')
 
@@ -40,7 +40,7 @@ def write_audit_log(
     error_message=None,
 ):
     """
-    Write one audit log entry. Never raises — a write failure is logged
+    Write one audit log entry. Never raises - a write failure is logged
     server-side but the caller's response is never affected.
 
     This is intentionally a fire-and-forget operation. We don't want a flaky

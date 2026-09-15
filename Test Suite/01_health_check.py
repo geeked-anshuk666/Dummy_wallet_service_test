@@ -1,4 +1,4 @@
-"""Test 01: Health Check — GET /health should return 200 with status: healthy"""
+"""Test 01: Health Check - GET /health should return 200 with status: healthy"""
 import requests
 import sys
 import os

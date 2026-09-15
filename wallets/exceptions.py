@@ -1,5 +1,5 @@
 """
-exceptions.py — Custom Domain Exceptions
+exceptions.py - Custom Domain Exceptions
 
 These exceptions are raised by the service layer (services.py) and caught
 by the view layer (views.py) to return appropriate HTTP error responses.

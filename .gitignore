@@ -15,7 +15,7 @@ db.sqlite3
 # OS
 .DS_Store
 
-# Node (ag-kit — not part of this project)
+# Node (ag-kit - not part of this project)
 node_modules/
 package.json
 package-lock.json

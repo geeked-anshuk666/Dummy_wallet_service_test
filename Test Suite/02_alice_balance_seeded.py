@@ -1,4 +1,4 @@
-"""Test 02: Alice Balance (seeded) — GET /balance should return 500 GLD"""
+"""Test 02: Alice Balance (seeded) - GET /balance should return 500 GLD"""
 import requests
 import sys
 import os

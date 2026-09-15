@@ -1,5 +1,5 @@
 """
-urls.py — Wallet App URL Configuration
+urls.py - Wallet App URL Configuration
 
 Maps API endpoints to their view classes. All routes are prefixed with
 /api/v1/ by the root URL config (wallet_service/urls.py).

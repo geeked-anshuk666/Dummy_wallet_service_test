@@ -1,5 +1,5 @@
 """
-services.py — Core Business Logic for Wallet Mutations
+services.py - Core Business Logic for Wallet Mutations
 
 All wallet mutations (topup, bonus, spend) flow through a single function:
 _execute_transfer(). This ensures consistent behavior for:
@@ -41,14 +41,14 @@ def _execute_transfer(source_id: str, dest_id: str, amount: int,
     Core transfer logic used by topup, bonus, and spend.
 
     Wraps the entire operation in a database transaction. If anything fails,
-    PostgreSQL rolls back everything — no partial state, ever.
+    PostgreSQL rolls back everything - no partial state, ever.
     """
 
     with transaction.atomic():
 
         # ── Step 1: Idempotency Check ─────────────────────────
         # Try to create a new transaction record with this key.
-        # If it already exists (created=False), this is a replay — return the original result.
+        # If it already exists (created=False), this is a replay - return the original result.
         tx, created = WalletTransaction.objects.get_or_create(
             idempotency_key=idempotency_key,
             defaults={'type': tx_type, 'status': 'COMPLETED'},

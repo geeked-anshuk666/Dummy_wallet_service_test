@@ -1,4 +1,4 @@
-"""Test 08: Balance After Overspend — verify balance unchanged after rejected overspend"""
+"""Test 08: Balance After Overspend - verify balance unchanged after rejected overspend"""
 import requests
 import sys
 import os
